@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Santino Chemez — CV Administrativo</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+  <style>
+    @page { size: A4; margin: 1.4cm 1.6cm; }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      font-size: 9pt;
+      color: #1a1a1a;
+      background: #fff;
+      line-height: 1.45;
+    }
+
+    .page {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 36px 44px;
+    }
+
+    /* ── HEADER ── */
+    .cv-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 2px solid #1a1a1a;
+      padding-bottom: 12px;
+      margin-bottom: 14px;
+      gap: 1rem;
+    }
+
+    .cv-header-left h1 {
+      font-family: 'Space Mono', monospace;
+      font-size: 18pt;
+      font-weight: 700;
+      letter-spacing: -0.5px;
+      color: #1a1a1a;
+    }
+
+    .cv-header-left .role {
+      font-size: 9pt;
+      color: #555;
+      margin-top: 2px;
+      font-weight: 500;
+    }
+
+    .cv-header-right {
+      text-align: right;
+      font-size: 8pt;
+      color: #444;
+      line-height: 1.7;
+    }
+
+    .cv-header-right a {
+      color: #1a56a0;
+      text-decoration: underline;
+    }
+
+    /* ── SECTIONS ── */
+    .section { margin-bottom: 13px; }
+
+    .section-title {
+      font-family: 'Space Mono', monospace;
+      font-size: 10pt;
+      font-weight: 700;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: #1a1a1a;
+      border-bottom: 2.5px solid #1a1a1a;
+      padding-bottom: 4px;
+      margin-bottom: 8px;
+    }
+
+    .subsection-title {
+      font-family: 'Space Mono', monospace;
+      font-size: 6.5pt;
+      font-weight: 700;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      color: #555;
+      margin-bottom: 6px;
+      margin-top: 10px;
+    }
+
+    /* ── SKILLS ── */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 4px 8px;
+    }
+
+    .skill-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 8.5pt;
+    }
+
+    .skill-dot {
+      width: 4px;
+      height: 4px;
+      background: #1a1a1a;
+      flex-shrink: 0;
+    }
+
+    /* ── EXPERIENCE ── */
+    .exp-item { margin-bottom: 11px; }
+
+    .exp-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 1rem;
+      margin-bottom: 2px;
+    }
+
+    .exp-title {
+      font-family: 'Space Mono', monospace;
+      font-size: 8.5pt;
+      font-weight: 700;
+      color: #1a1a1a;
+    }
+
+    .exp-date {
+      font-size: 8pt;
+      color: #777;
+      white-space: nowrap;
+    }
+
+    .exp-org {
+      font-size: 8pt;
+      color: #555;
+      margin-bottom: 3px;
+    }
+
+    .exp-desc {
+      font-size: 8pt;
+      color: #444;
+      line-height: 1.55;
+    }
+
+    /* ── EDUCATION ── */
+    .edu-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 1rem;
+    }
+
+    .edu-title { font-size: 8.5pt; font-weight: 600; color: #1a1a1a; }
+    .edu-school { font-size: 8pt; color: #555; margin-top: 1px; }
+    .edu-date { font-size: 8pt; color: #777; white-space: nowrap; }
+
+    /* ── MATERIAS ── */
+    .materias-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 3px 24px;
+    }
+    .materia-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 8pt;
+      color: #333;
+    }
+
+    /* ── DOWNLOAD BTN ── */
+    #download-btn {
+      display: block;
+      margin: 16px auto;
+      padding: 8px 22px;
+      background: #1a1a1a;
+      color: #fff;
+      font-family: 'Space Mono', monospace;
+      font-size: 8pt;
+      border: none;
+      cursor: pointer;
+      letter-spacing: .05em;
+    }
+    #download-btn:hover { background: #333; }
+
+    /* ── PRINT ── */
+    @media print {
+      .page { padding: 0; }
+      #download-btn { display: none; }
+      a { color: #1a56a0 !important; text-decoration: underline !important; }
+    }
+  </style>
+</head>
+<body>
+<button id="download-btn" onclick="downloadPDF()">⬇ Descargar PDF</button>
+<div class="page">
+
+  <!-- HEADER -->
+  <header class="cv-header">
+    <div class="cv-header-left">
+      <h1>Santino Chemez</h1>
+      <div class="role">Soporte Administrativo y Gestión de Datos</div>
+    </div>
+    <div class="cv-header-right">
+      <div>Buenos Aires, Argentina</div>
+      <div><a href="mailto:santinochemez423@gmail.com">santinochemez423@gmail.com</a></div>
+      <div><a href="https://www.linkedin.com/in/santinochemez/" target="_blank">linkedin.com/in/santinochemez</a></div>
+    </div>
+  </header>
+
+  <!-- EDUCATION -->
+  <section class="section">
+    <div class="section-title">Educación</div>
+    <div class="edu-row" style="margin-bottom:8px;">
+      <div>
+        <div class="edu-title">Tecnicatura en Diseño y Programación de Videojuegos</div>
+        <div class="edu-school">Escuela DaVinci</div>
+      </div>
+      <div class="edu-date">2022 – Presente</div>
+    </div>
+    <div class="edu-row">
+      <div>
+        <div class="edu-title">Ayudante de Cátedra — Diseño y Producción de Juegos</div>
+        <div class="edu-school">Escuela DaVinci</div>
+      </div>
+    </div>
+
+    <div class="subsection-title">Materias relevantes</div>
+    <div class="materias-grid">
+      <div class="materia-row"><span class="skill-dot"></span> Elementos de Matemática</div>
+      <div class="materia-row"><span class="skill-dot"></span> Inteligencia Artificial I y II</div>
+      <div class="materia-row"><span class="skill-dot"></span> Cálculo y Estadística</div>
+      <div class="materia-row"><span class="skill-dot"></span> Modelos y Algoritmos I y II</div>
+      <div class="materia-row"><span class="skill-dot"></span> Lógica de la Programación</div>
+      <div class="materia-row"><span class="skill-dot"></span> Programación I y II</div>
+    </div>
+  </section>
+
+  <!-- EXPERIENCE -->
+  <section class="section">
+    <div class="section-title">Experiencia</div>
+
+    <div class="exp-item">
+      <div class="exp-header">
+        <span class="exp-title">Ayudante de Cátedra</span>
+        <span class="exp-date">2024 – Presente</span>
+      </div>
+      <div class="exp-org">Escuela DaVinci — Diseño y Producción de Juegos</div>
+      <p class="exp-desc">Apoyo a docentes en la organización y seguimiento de actividades del curso. Asistencia a estudiantes en el proceso de diseño y producción, comunicando conceptos de forma clara y adaptada a distintos niveles de conocimiento.</p>
+    </div>
+
+    <div class="exp-item">
+      <div class="exp-header">
+        <span class="exp-title">Diseño y Balanceo de Sistemas — CivilDeck</span>
+        <span class="exp-date">2024 – Presente</span>
+      </div>
+      <div class="exp-org">Proyecto personal</div>
+      <p class="exp-desc">Gestión y organización de datos de juego en planillas: valores de cartas, reglas de balance y métricas de jugabilidad. Uso de herramientas de seguimiento de tareas (Notion, Trello) para coordinar el avance del proyecto en equipo.</p>
+    </div>
+
+    <div class="exp-item">
+      <div class="exp-header">
+        <span class="exp-title">Desarrollo en equipo — Project Apollo</span>
+        <span class="exp-date">2023</span>
+      </div>
+      <div class="exp-org">Proyecto académico grupal · Destacado en itch.io</div>
+      <p class="exp-desc">Coordinación de tareas entre los integrantes del equipo usando herramientas de gestión de proyectos. Documentación del diseño del juego y seguimiento del progreso de desarrollo. Resolución de problemas bajo plazos ajustados.</p>
+    </div>
+
+  </section>
+
+  <!-- SKILLS -->
+  <section class="section">
+    <div class="section-title">Habilidades y Herramientas</div>
+
+    <div class="subsection-title">Herramientas</div>
+    <div class="skills-grid">
+      <div class="skill-row"><span class="skill-dot"></span> Notion</div>
+      <div class="skill-row"><span class="skill-dot"></span> Trello</div>
+      <div class="skill-row"><span class="skill-dot"></span> ClickUp</div>
+      <div class="skill-row"><span class="skill-dot"></span> Git &amp; GitHub</div>
+      <div class="skill-row"><span class="skill-dot"></span> Google Sheets</div>
+      <div class="skill-row"><span class="skill-dot"></span> Microsoft Office</div>
+    </div>
+
+    <div class="subsection-title">Habilidades Blandas</div>
+    <div class="skills-grid">
+      <div class="skill-row"><span class="skill-dot"></span> Autodidacta</div>
+      <div class="skill-row"><span class="skill-dot"></span> Comunicación</div>
+      <div class="skill-row"><span class="skill-dot"></span> Adaptabilidad</div>
+      <div class="skill-row"><span class="skill-dot"></span> Organización</div>
+      <div class="skill-row"><span class="skill-dot"></span> Trabajo en equipo</div>
+      <div class="skill-row"><span class="skill-dot"></span> Atención al detalle</div>
+    </div>
+  </section>
+
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+<script>
+async function downloadPDF() {
+  const btn = document.getElementById('download-btn');
+  btn.textContent = 'Generando...';
+  btn.disabled = true;
+
+  const el = document.querySelector('.page');
+  const pageWidth = 595.28;
+  const elRect = el.getBoundingClientRect();
+  const scale = pageWidth / elRect.width;
+
+  const links = [...el.querySelectorAll('a[href]')].map(a => {
+    const r = a.getBoundingClientRect();
+    return {
+      url: a.href,
+      x: (r.left - elRect.left) * scale,
+      y: (r.top - elRect.top) * scale,
+      w: r.width * scale,
+      h: r.height * scale
+    };
+  });
+
+  const opt = {
+    margin: 0,
+    filename: 'Santino_Chemez_CV_Administrativo.pdf',
+    image: { type: 'jpeg', quality: 0.98 },
+    html2canvas: { scale: 2, useCORS: true, logging: false },
+    jsPDF: { unit: 'pt', format: 'a4', orientation: 'portrait' }
+  };
+
+  const pdf = await html2pdf().set(opt).from(el).toPdf().get('pdf');
+
+  links.forEach(({ url, x, y, w, h }) => {
+    pdf.link(x, y, w, h, { url });
+  });
+
+  pdf.save('Santino_Chemez_CV_Administrativo.pdf');
+
+  btn.textContent = 'Descargar PDF';
+  btn.disabled = false;
+}
+</script>
+</body>
+</html>
